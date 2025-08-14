@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Недвижимость Латвии — точные адреса</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Карта недвижимости Латвии — точные адреса</h1>
+    <p class="sub">Данные обновляются автоматически из ss.lv с геокодированием до номера дома.</p>
+  </header>
+
+  <section class="filters">
+    <div class="row">
+      <label>Тип:
+        <select id="type">
+          <option value="">Любой</option>
+          <option>Квартира</option>
+          <option>Дом</option>
+          <option>Земля</option>
+          <option>Коммерческая</option>
+          <option>Гараж</option>
+        </select>
+      </label>
+
+      <label>Регион:
+        <select id="region">
+          <option value="">Любой</option>
+          <option>Rīga</option>
+          <option>Rīgas rajons</option>
+          <option>Jūrmala</option>
+          <option>Latgale</option>
+          <option>Zemgale</option>
+          <option>Vidzeme</option>
+          <option>Kurzeme</option>
+        </select>
+      </label>
+
+      <label>Комнат:
+        <select id="rooms">
+          <option value="">Любое</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </label>
+
+      <label>Цена от, €
+        <input type="number" id="priceMin" min="0" placeholder="0" />
+      </label>
+      <label>до, €
+        <input type="number" id="priceMax" min="0" placeholder="∞" />
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Площадь от, м²
+        <input type="number" id="sizeMin" min="0" placeholder="0" />
+      </label>
+      <label>до, м²
+        <input type="number" id="sizeMax" min="0" placeholder="∞" />
+      </label>
+
+      <label class="grow">Поиск по тексту:
+        <input type="text" id="q" placeholder="улица, район, ключевые слова..." />
+      </label>
+
+      <button id="apply">Применить</button>
+      <button id="reset" class="secondary">Сброс</button>
+    </div>
+  </section>
+
+  <main class="main">
+    <div id="map"></div>
+    <aside class="sidebar">
+      <div class="summary">
+        <strong id="count">—</strong> объявлений
+        <span id="activeFilters"></span>
+      </div>
+      <div id="list"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Источник: ss.lv (минимальный парсинг, с уважением к правилам сайта). Геокодирование: Nominatim/Google.</span>
+    <a href="./README.html" target="_blank">Как работает сбор и публикация</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
